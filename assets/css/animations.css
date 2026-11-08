@@ -1,0 +1,55 @@
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes float {
+  50% {
+    transform: translateY(-16px) rotateY(-2deg);
+  }
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity 0.8s var(--ease),
+    transform 0.8s var(--ease);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+.service-grid .reveal:nth-child(2) {
+  transition-delay: 0.12s;
+}
+.service-grid .reveal:nth-child(3) {
+  transition-delay: 0.24s;
+}
+.process li:nth-child(2) {
+  transition-delay: 0.1s;
+}
+.process li:nth-child(3) {
+  transition-delay: 0.2s;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .loader {
+    display: none;
+  }
+}
